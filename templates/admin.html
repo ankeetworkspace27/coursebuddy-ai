@@ -1,0 +1,312 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Business Intelligence | CourseBuddy</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+</head>
+
+<body class="dashboard-body">
+
+    <!-- SIDEBAR NAVIGATION -->
+
+    <aside class="dashboard-sidebar">
+
+        <a href="/" class="dashboard-brand">
+            ✳ CourseBuddy
+        </a>
+
+        <p class="sidebar-label">WORKSPACE</p>
+
+        <nav class="dashboard-nav">
+            <a href="#overview">▦ Overview</a>
+            <a href="#leads">◎ Lead Management</a>
+            <a href="#conversations">◉ AI Conversations</a>
+            <a href="#automations">ϟ Automation Logs</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <p>CourseBuddy Intelligence</p>
+
+            <a href="/">← View website</a>
+
+            <form method="POST"
+                  action="{{ url_for('admin_logout') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <button class="logout-button" type="submit">
+                    Sign out
+                </button>
+
+            </form>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN DASHBOARD -->
+
+    <main class="dashboard-main">
+
+        <header class="dashboard-header">
+
+            <div>
+                <span class="dashboard-eyebrow">
+                    BUSINESS INTELLIGENCE
+                </span>
+
+                <h1>Welcome back, {{ admin_username }}.</h1>
+
+                <p>Monitor enquiries, AI activity and business performance.</p>
+            </div>
+
+            <button id="refreshDashboard" class="dashboard-button">
+                ↻ Refresh data
+            </button>
+
+        </header>
+
+        <p id="dashboardStatus" role="status">
+            Loading dashboard...
+        </p>
+
+
+        <!-- OVERVIEW STATISTICS -->
+
+        <section id="overview">
+
+            <div class="stats-grid">
+
+                <article class="stat-card">
+                    <span>Total enquiries</span>
+                    <strong id="totalLeads">—</strong>
+                    <small>All captured leads</small>
+                </article>
+
+                <article class="stat-card hot-card">
+                    <span>Hot leads</span>
+                    <strong id="hotLeads">—</strong>
+                    <small>High priority prospects</small>
+                </article>
+
+                <article class="stat-card warm-card">
+                    <span>Warm leads</span>
+                    <strong id="warmLeads">—</strong>
+                    <small>Potential customers</small>
+                </article>
+
+                <article class="stat-card cold-card">
+                    <span>Cold leads</span>
+                    <strong id="coldLeads">—</strong>
+                    <small>Long-term prospects</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Average lead score</span>
+                    <strong id="averageScore">—</strong>
+                    <small>Out of 100</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Conversion rate</span>
+                    <strong id="conversionRate">—</strong>
+                    <small>Lead-to-customer conversion</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>AI follow-ups</span>
+                    <strong id="generatedFollowups">—</strong>
+                    <small>Personalised messages generated</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Automation success</span>
+                    <strong id="automationRate">—</strong>
+                    <small>Successful logged actions</small>
+                </article>
+
+            </div>
+
+
+            <!-- BUSINESS ANALYTICS -->
+
+            <div class="analytics-grid">
+
+                <article class="dashboard-panel">
+
+                    <h2>Lead distribution</h2>
+                    <p>Understand your enquiry quality.</p>
+
+                    <div id="leadDonut" class="lead-donut">
+                        <div class="donut-centre">
+                            <strong id="donutTotal">0</strong>
+                            <span>Total leads</span>
+                        </div>
+                    </div>
+
+                    <div id="leadLegend" class="chart-legend"></div>
+
+                </article>
+
+                <article class="dashboard-panel">
+
+                    <h2>Course popularity</h2>
+                    <p>Discover what students want to learn.</p>
+
+                    <div id="courseChart"></div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- LEAD MANAGEMENT -->
+
+        <section id="leads" class="dashboard-panel">
+
+            <div class="section-header">
+                <div>
+                    <h2>Lead management</h2>
+                    <p>Explore and prioritise customer enquiries.</p>
+                </div>
+
+                <button id="exportLeads" class="dashboard-button">
+                    ↓ Export CSV
+                </button>
+            </div>
+
+            <div class="filter-bar">
+
+                <input type="search"
+                       id="leadSearch"
+                       placeholder="Search name, email or course..."
+                       aria-label="Search leads">
+
+                <select id="priorityFilter" aria-label="Filter priority">
+                    <option value="">All priorities</option>
+                    <option value="Hot">Hot</option>
+                    <option value="Warm">Warm</option>
+                    <option value="Cold">Cold</option>
+                </select>
+
+                <select id="statusFilter" aria-label="Filter status">
+                    <option value="">All statuses</option>
+                    <option value="New">New</option>
+                    <option value="Contacted">Contacted</option>
+                    <option value="Interested">Interested</option>
+                    <option value="Converted">Converted</option>
+                    <option value="Closed">Closed</option>
+                </select>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table class="dashboard-table">
+
+                    <thead>
+                        <tr>
+                            <th>Student</th>
+                            <th>Course</th>
+                            <th>Score</th>
+                            <th>Priority</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="leadsTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+
+        <!-- AI CONVERSATION HISTORY -->
+
+        <section id="conversations" class="dashboard-panel">
+
+            <div class="section-header">
+                <div>
+                    <h2>AI conversations</h2>
+                    <p>Review student interactions with CourseBuddy AI.</p>
+                </div>
+
+                <span id="conversationCount"></span>
+            </div>
+
+            <div id="conversationList"></div>
+
+        </section>
+
+
+        <!-- AUTOMATION ACTIVITY -->
+
+        <section id="automations" class="dashboard-panel">
+
+            <h2>Automation activity</h2>
+            <p>Monitor automated business workflows.</p>
+
+            <div class="table-wrapper">
+
+                <table class="dashboard-table">
+
+                    <thead>
+                        <tr>
+                            <th>Action</th>
+                            <th>Status</th>
+                            <th>Details</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="automationTable"></tbody>
+
+                </table>
+
+            </div>
+
+        </section>
+
+        <footer class="dashboard-footer">
+            ✳ Powered by CourseBuddy Intelligence
+        </footer>
+
+    </main>
+
+
+    <!-- LEAD DETAILS DIALOG -->
+
+    <dialog id="leadModal" class="lead-modal">
+
+        <div class="section-header">
+            <h2>Student profile</h2>
+            <button id="closeModal" class="dashboard-button">
+                Close
+            </button>
+        </div>
+
+        <div id="leadDetails"></div>
+
+    </dialog>
+
+
+    <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+
+{
+    "platform": {
+        "name": "CourseBuddy",
+        "tagline": "Find your path. Build your future.",
+        "description": "An AI-powered course discovery and career guidance platform."
+    },
+    "courses": [
+        {
+            "id": "CB001",
+            "name": "AI & Machine Learning",
+            "level": "Beginner",
+            "skills": [
+                "Python",
+                "Machine Learning",
+                "Generative AI",
+                "Large Language Models"
+            ],
+            "career_paths": [
+                "AI Developer",
+                "Machine Learning Engineer",
+                "AI Automation Developer"
+            ]
+        },
+        {
+            "id": "CB002",
+            "name": "Python Development",
+            "level": "Beginner",
+            "skills": [
+                "Python",
+                "Object Oriented Programming",
+                "Automation",
+                "APIs",
+                "Flask"
+            ],
+            "career_paths": [
+                "Python Developer",
+                "Backend Developer",
+                "Automation Developer"
+            ]
+        },
+        {
+            "id": "CB003",
+            "name": "Data Analytics",
+            "level": "Beginner",
+            "skills": [
+                "Excel",
+                "SQL",
+                "Power BI",
+                "Data Cleaning",
+                "Data Visualisation"
+            ],
+            "career_paths": [
+                "Data Analyst",
+                "Business Analyst",
+                "MIS Analyst"
+            ]
+        },
+        {
+            "id": "CB004",
+            "name": "Full Stack Development",
+            "level": "Beginner",
+            "skills": [
+                "HTML",
+                "CSS",
+                "JavaScript",
+                "Backend Development",
+                "Databases",
+                "REST APIs"
+            ],
+            "career_paths": [
+                "Frontend Developer",
+                "Backend Developer",
+                "Full Stack Developer"
+            ]
+        }
+    ],
+    "policies": {
+        "fees": "Contact the guidance team for confirmed pricing.",
+        "duration": "Contact the guidance team for course duration.",
+        "certification": "Certification details are not yet confirmed.",
+        "placement": "No guaranteed job placement is promised.",
+        "consultation": "Students can submit an enquiry for personalised guidance."
+    }
+}

@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Login | CourseBuddy</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/admin.css') }}">
+
+</head>
+
+<body class="admin-login-body">
+
+    <!-- CourseBuddy branding -->
+
+    <header class="admin-login-header">
+
+        <a href="/" class="admin-brand">
+            <span>✳</span> CourseBuddy
+        </a>
+
+        <span class="workspace-label">
+            Admin workspace
+        </span>
+
+    </header>
+
+
+    <!-- Admin authentication form -->
+
+    <main class="login-container">
+
+        <div class="login-card">
+
+            <div class="login-icon">✳</div>
+
+            <span class="login-eyebrow">
+                BUSINESS INTELLIGENCE
+            </span>
+
+            <h1>Welcome back.</h1>
+
+            <p class="login-description">
+                Sign in to manage your leads,
+                AI automations and business intelligence.
+            </p>
+
+            {% if error %}
+
+                <div class="login-error" role="alert">
+                    {{ error }}
+                </div>
+
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('admin_login') }}">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token }}">
+
+                <div class="login-field">
+
+                    <label for="username">Username</label>
+
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           placeholder="Enter your username"
+                           autocomplete="username"
+                           required>
+
+                </div>
+
+                <div class="login-field">
+
+                    <label for="password">Password</label>
+
+                    <div class="password-wrapper">
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required>
+
+                        <button type="button"
+                                id="togglePassword"
+                                class="password-toggle">
+
+                            Show
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <button type="submit"
+                        class="admin-login-button">
+
+                    Sign in to workspace →
+
+                </button>
+
+            </form>
+
+            <a href="/" class="back-home">
+
+                ← Back to CourseBuddy
+
+            </a>
+
+        </div>
+
+        <p class="security-note">
+            Restricted access · Authorised personnel only
+        </p>
+
+    </main>
+
+
+    <!-- Password visibility toggle -->
+
+    <script>
+
+        const toggle = document.getElementById(
+            "togglePassword"
+        );
+
+        const password = document.getElementById(
+            "password"
+        );
+
+        toggle.addEventListener("click", () => {
+
+            const visible = password.type === "text";
+
+            password.type = visible
+                ? "password"
+                : "text";
+
+            toggle.textContent = visible
+                ? "Show"
+                : "Hide";
+
+        });
+
+    </script>
+
+</body>
+
+</html>

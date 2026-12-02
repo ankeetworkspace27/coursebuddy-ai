@@ -1,0 +1,960 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="CourseBuddy - Discover your ideal learning path with personalised AI career guidance.">
+
+    <title>CourseBuddy | Find Your Path</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- =====================================
+         MAIN NAVIGATION
+    ====================================== -->
+
+    <header class="navbar">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✳</span>
+            coursebuddy<span class="logo-dot">.</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#courses">Explore courses</a>
+            <a href="#how-it-works">How it works</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <a href="#guidance" class="nav-cta">
+            Get guidance ↗
+        </a>
+
+    </header>
+
+    <main>
+
+        <!-- =====================================
+             HERO SECTION
+        ====================================== -->
+
+        <section class="hero-wrapper">
+
+            <div class="hero">
+
+                <div class="hero-content">
+
+                    <span class="eyebrow">
+                        ✳ THE SMARTER WAY TO LEARN
+                    </span>
+
+                    <h1>
+                        Big ambitions.<br>
+                        Better <span>beginnings.</span>
+                    </h1>
+
+                    <p>
+                        Discover the right skills, explore career-ready
+                        learning paths and make confident decisions
+                        about your future with CourseBuddy.
+                    </p>
+
+                    <div class="hero-actions">
+
+                        <a href="#courses" class="button button-lime">
+                            Explore courses ↗
+                        </a>
+
+                        <a href="#guidance" class="button button-outline">
+                            Meet your AI buddy
+                        </a>
+
+                    </div>
+
+                    <div class="hero-note">
+                        Built around your goals. At your own pace.
+                    </div>
+
+                </div>
+
+                <!-- Original learning roadmap illustration -->
+
+                <div class="hero-visual">
+
+                    <div class="roadmap-card">
+
+                        <div class="roadmap-header">
+
+                            <span class="mini-label">
+                                YOUR LEARNING JOURNEY
+                            </span>
+
+                            <span class="sparkle">✳</span>
+
+                        </div>
+
+                        <h2>From curious<br>to career-ready.</h2>
+
+                        <div class="roadmap-step">
+
+                            <span class="step-icon">01</span>
+
+                            <div>
+                                <strong>Discover</strong>
+                                <small>Find what interests you</small>
+                            </div>
+
+                        </div>
+
+                        <div class="roadmap-step">
+
+                            <span class="step-icon">02</span>
+
+                            <div>
+                                <strong>Build skills</strong>
+                                <small>Choose your learning path</small>
+                            </div>
+
+                        </div>
+
+                        <div class="roadmap-step">
+
+                            <span class="step-icon">03</span>
+
+                            <div>
+                                <strong>Grow</strong>
+                                <small>Move towards your career goals</small>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="floating-tag">
+                        ✨ Your personal AI companion
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             PLATFORM BENEFITS
+        ====================================== -->
+
+        <section class="benefit-strip">
+
+            <div class="benefit">
+                <span class="benefit-icon">◎</span>
+                <div>
+                    <strong>Personalised guidance</strong>
+                    <small>Designed around your goals</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <span class="benefit-icon">✳</span>
+                <div>
+                    <strong>AI-powered discovery</strong>
+                    <small>Make informed learning decisions</small>
+                </div>
+            </div>
+
+            <div class="benefit">
+                <span class="benefit-icon">↗</span>
+                <div>
+                    <strong>Career-focused skills</strong>
+                    <small>Learn with a clear direction</small>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             COURSE CATALOGUE
+        ====================================== -->
+
+        <section class="courses section" id="courses">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-label">
+                        FIND YOUR NEXT CHALLENGE
+                    </span>
+
+                    <h2>Skills for what's next.</h2>
+
+                    <p>
+                        Explore learning paths designed for
+                        tomorrow's opportunities.
+                    </p>
+
+                </div>
+
+                <input
+                    type="search"
+                    id="courseSearch"
+                    class="course-search"
+                    placeholder="Search skills or courses..."
+                    aria-label="Search courses">
+
+            </div>
+
+            <!-- Functional category filters -->
+
+            <div class="category-filters">
+
+                <button class="filter active" data-filter="all">
+                    All courses
+                </button>
+
+                <button class="filter" data-filter="ai">
+                    AI &amp; ML
+                </button>
+
+                <button class="filter" data-filter="programming">
+                    Programming
+                </button>
+
+                <button class="filter" data-filter="data">
+                    Data
+                </button>
+
+                <button class="filter" data-filter="web">
+                    Web development
+                </button>
+
+            </div>
+
+            <div class="course-grid" id="courseGrid">
+
+                <!-- AI Course -->
+
+                <article class="course-card"
+                         data-category="ai"
+                         data-course="Artificial Intelligence Machine Learning AI LLM Generative AI">
+
+                    <div class="course-cover cover-ai">
+
+                        <span class="cover-label">LEARNING PATH 01</span>
+                        <span class="cover-symbol">✳</span>
+                        <span class="cover-title">AI &amp; ML</span>
+
+                    </div>
+
+                    <div class="course-body">
+
+                        <span class="course-category">
+                            Artificial Intelligence
+                        </span>
+
+                        <h3>AI &amp; Machine Learning</h3>
+
+                        <p>
+                            Explore intelligent systems, machine learning
+                            fundamentals and generative AI.
+                        </p>
+
+                        <div class="course-tags">
+                            <span>Beginner</span>
+                            <span>AI skills</span>
+                        </div>
+
+                        <a href="#guidance" class="course-link">
+                            Explore learning path <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Python Course -->
+
+                <article class="course-card"
+                         data-category="programming"
+                         data-course="Python Development Programming Coding Automation">
+
+                    <div class="course-cover cover-python">
+
+                        <span class="cover-label">LEARNING PATH 02</span>
+                        <span class="cover-symbol">&lt;/&gt;</span>
+                        <span class="cover-title">Python</span>
+
+                    </div>
+
+                    <div class="course-body">
+
+                        <span class="course-category">
+                            Programming
+                        </span>
+
+                        <h3>Python Development</h3>
+
+                        <p>
+                            Build programming foundations and develop
+                            practical automation skills.
+                        </p>
+
+                        <div class="course-tags">
+                            <span>Beginner</span>
+                            <span>Programming</span>
+                        </div>
+
+                        <a href="#guidance" class="course-link">
+                            Explore learning path <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Data Analytics Course -->
+
+                <article class="course-card"
+                         data-category="data"
+                         data-course="Data Analytics SQL Excel Dashboard Power BI Visualisation">
+
+                    <div class="course-cover cover-data">
+
+                        <span class="cover-label">LEARNING PATH 03</span>
+                        <span class="cover-symbol">▥</span>
+                        <span class="cover-title">Data</span>
+
+                    </div>
+
+                    <div class="course-body">
+
+                        <span class="course-category">
+                            Data &amp; Analytics
+                        </span>
+
+                        <h3>Data Analytics</h3>
+
+                        <p>
+                            Transform raw information into actionable
+                            insights using modern analytical tools.
+                        </p>
+
+                        <div class="course-tags">
+                            <span>Beginner</span>
+                            <span>SQL &amp; Excel</span>
+                        </div>
+
+                        <a href="#guidance" class="course-link">
+                            Explore learning path <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <!-- Full Stack Course -->
+
+                <article class="course-card"
+                         data-category="web"
+                         data-course="Full Stack Web Development HTML CSS JavaScript Backend Frontend">
+
+                    <div class="course-cover cover-web">
+
+                        <span class="cover-label">LEARNING PATH 04</span>
+                        <span class="cover-symbol">{ }</span>
+                        <span class="cover-title">Full Stack</span>
+
+                    </div>
+
+                    <div class="course-body">
+
+                        <span class="course-category">
+                            Web Development
+                        </span>
+
+                        <h3>Full Stack Development</h3>
+
+                        <p>
+                            Learn to build responsive websites
+                            and complete web applications.
+                        </p>
+
+                        <div class="course-tags">
+                            <span>Beginner</span>
+                            <span>Web skills</span>
+                        </div>
+
+                        <a href="#guidance" class="course-link">
+                            Explore learning path <span>↗</span>
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <p id="noResults" class="no-results" hidden>
+                No matching courses. Try another search.
+            </p>
+
+        </section>
+
+        <!-- =====================================
+             HOW IT WORKS
+        ====================================== -->
+
+        <section class="how-section section" id="how-it-works">
+
+            <span class="section-label">SIMPLE BY DESIGN</span>
+
+            <h2>Your future in three steps.</h2>
+
+            <div class="how-grid">
+
+                <article class="how-card">
+                    <span>01 /</span>
+                    <h3>Discover your interests</h3>
+                    <p>
+                        Explore different learning domains
+                        and identify the skills you want to build.
+                    </p>
+                </article>
+
+                <article class="how-card">
+                    <span>02 /</span>
+                    <h3>Talk to your AI buddy</h3>
+                    <p>
+                        Get personalised course recommendations
+                        based on your experience and career goals.
+                    </p>
+                </article>
+
+                <article class="how-card">
+                    <span>03 /</span>
+                    <h3>Take the next step</h3>
+                    <p>
+                        Submit your learning requirements
+                        and connect with the guidance team.
+                    </p>
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- =====================================
+             AI GUIDANCE
+             Chatbot and lead form will be added
+             in the upcoming development phases.
+        ====================================== -->
+
+        <section class="guidance-wrapper" id="guidance">
+
+            <div class="guidance">
+
+                <div>
+
+                    <span class="section-label">
+                        YOUR PERSONAL LEARNING COMPANION
+                    </span>
+
+                    <h2>Not sure where to begin?</h2>
+
+                    <p>
+                        CourseBuddy is designed to help you discover
+                        learning opportunities that match your
+                        interests, experience and ambitions.
+                    </p>
+
+                    <button type="button"
+                        class="button button-lime"
+                        id="openGuidanceChat">
+                   ✳ Start your AI consultation
+                   </button>
+
+                </div>
+
+                <div class="guidance-symbol">✳</div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- =====================================
+         FOOTER
+    ====================================== -->
+
+    
+<!-- ======================================
+     COURSEBUDDY ENQUIRY SECTION
+======================================= -->
+
+<section id="enquiry" class="cb-enquiry-section">
+
+    <div class="cb-enquiry-container">
+
+        <!-- Left side: Career guidance information -->
+
+        <div class="cb-enquiry-intro">
+
+            <span class="cb-enquiry-eyebrow">
+                YOUR NEXT CHAPTER
+            </span>
+
+            <h2>Your ambition.<br>Our guidance.</h2>
+
+            <p>
+                Take the first step towards a career you love.
+                Tell us about your goals and we'll help you
+                discover the right learning path.
+            </p>
+
+            <ul class="cb-enquiry-benefits">
+
+                <li>✓ Personalised course recommendations</li>
+
+                <li>✓ Expert career guidance</li>
+
+                <li>✓ Beginner-friendly learning paths</li>
+
+                <li>✓ Guidance based on your career goals</li>
+
+            </ul>
+
+            <div class="cb-enquiry-quote">
+
+                <span>✳</span>
+
+                <p>
+                    You don't need to have everything
+                    figured out. That's what we're here for.
+                </p>
+
+                <small>The CourseBuddy team</small>
+
+            </div>
+
+        </div>
+
+
+        <!-- Right side: Customer enquiry form -->
+
+        <form id="leadForm" class="cb-lead-form">
+
+            <h3>Find your learning path</h3>
+
+            <p class="cb-form-description">
+                Tell us a little about yourself.
+            </p>
+
+            <div class="cb-form-grid">
+
+                <div class="cb-field">
+
+                    <label for="leadName">Full name *</label>
+
+                    <input
+                        id="leadName"
+                        name="full_name"
+                        type="text"
+                        placeholder="Your full name"
+                        maxlength="100"
+                        autocomplete="name"
+                        required>
+
+                </div>
+
+                <div class="cb-field">
+
+                    <label for="leadEmail">Email address *</label>
+
+                    <input
+                        id="leadEmail"
+                        name="email"
+                        type="email"
+                        placeholder="you@example.com"
+                        maxlength="254"
+                        autocomplete="email"
+                        required>
+
+                </div>
+
+                <div class="cb-field">
+
+                    <label for="leadPhone">Phone number</label>
+
+                    <input
+                        id="leadPhone"
+                        name="phone"
+                        type="tel"
+                        placeholder="+91 98765 43210"
+                        maxlength="30"
+                        autocomplete="tel">
+
+                </div>
+
+                <div class="cb-field">
+
+                    <label for="leadCourse">Interested course *</label>
+
+                    <select
+                        id="leadCourse"
+                        name="course_interest"
+                        required>
+
+                        <option value="">Select course</option>
+
+                        <option>AI &amp; Machine Learning</option>
+
+                        <option>Python Development</option>
+
+                        <option>Data Analytics</option>
+
+                        <option>Full Stack Development</option>
+
+                        <option>Not sure yet</option>
+
+                    </select>
+
+                </div>
+
+                <div class="cb-field">
+
+                    <label for="leadExperience">
+                        Experience level *
+                    </label>
+
+                    <select
+                        id="leadExperience"
+                        name="experience_level"
+                        required>
+
+                        <option value="">Select experience</option>
+
+                        <option>Complete beginner</option>
+
+                        <option>Some experience</option>
+
+                        <option>Working professional</option>
+
+                        <option>Career switcher</option>
+
+                    </select>
+
+                </div>
+
+                <div class="cb-field">
+
+                    <label for="leadBudget">Course budget *</label>
+
+                    <select
+                        id="leadBudget"
+                        name="budget"
+                        required>
+
+                        <option value="">Select budget</option>
+
+                        <option value="Under 5000">
+                            Under ₹5,000
+                        </option>
+
+                        <option value="5000 - 10000">
+                            ₹5,000 – ₹10,000
+                        </option>
+
+                        <option value="10000 - 25000">
+                            ₹10,000 – ₹25,000
+                        </option>
+
+                        <option value="Above 25000">
+                            Above ₹25,000
+                        </option>
+
+                        <option value="Not decided">
+                            Not decided
+                        </option>
+
+                    </select>
+
+                </div>
+
+                <div class="cb-field cb-field-full">
+
+                    <label for="leadTimeline">
+                        When would you like to start? *
+                    </label>
+
+                    <select
+                        id="leadTimeline"
+                        name="joining_timeline"
+                        required>
+
+                        <option value="">Select timeline</option>
+
+                        <option>Within 7 days</option>
+
+                        <option>Within 30 days</option>
+
+                        <option>Within 3 months</option>
+
+                        <option>Just exploring</option>
+
+                    </select>
+
+                </div>
+
+                <div class="cb-field cb-field-full">
+
+                    <label for="leadRequirements">
+                        Tell us about your career goals
+                    </label>
+
+                    <textarea
+                        id="leadRequirements"
+                        name="requirements"
+                        rows="3"
+                        maxlength="2000"
+                        placeholder="What would you like to achieve?">
+                    </textarea>
+
+                </div>
+
+            </div>
+
+            <label class="cb-consultation-check">
+
+                <input
+                    type="checkbox"
+                    name="consultation_interest">
+
+                I'd like a personal consultation.
+
+            </label>
+
+            <p class="cb-privacy-note">
+                By submitting, you agree to be contacted
+                regarding your course enquiry. Your details
+                and related AI conversation may be stored
+                for career guidance.
+            </p>
+
+            <button
+                type="submit"
+                id="leadSubmit"
+                class="cb-lead-submit">
+
+                Find my learning path →
+
+            </button>
+
+            <div
+                id="leadFeedback"
+                class="cb-lead-feedback"
+                role="status"
+                aria-live="polite"
+                hidden>
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+    
+    <footer id="about">
+
+        <div class="footer-content">
+
+            <div>
+                <a href="/" class="logo">
+                    coursebuddy.
+                </a>
+
+                <p>Find your path. Build your future.</p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#courses">Explore</a>
+                <a href="#how-it-works">How it works</a>
+                <a href="#guidance">AI guidance</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+
+            <span>© 2026 CourseBuddy</span>
+
+            <span>
+                Independent educational assessment project.
+            </span>
+
+        </div>
+
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}">
+    </script>
+
+
+<!-- =====================================
+     COURSEBUDDY AI CHATBOT
+====================================== -->
+
+<button id="chatLauncher"
+        class="cb-chat-launcher"
+        aria-label="Open CourseBuddy AI"
+        aria-expanded="false"
+        aria-controls="chatWindow">
+
+    <span class="cb-launcher-icon">✳</span>
+    <span>Ask AI Buddy</span>
+
+</button>
+
+
+<section id="chatWindow"
+         class="cb-chat-window"
+         aria-label="CourseBuddy AI chatbot"
+         hidden>
+
+    <!-- Chatbot header -->
+
+    <div class="cb-chat-header">
+
+        <div class="cb-ai-avatar">✳</div>
+
+        <div class="cb-chat-heading">
+
+            <strong>CourseBuddy AI</strong>
+
+            <small>
+                <span class="cb-status-dot"></span>
+                Your personal career companion
+            </small>
+
+        </div>
+
+        <button id="resetChat"
+                class="cb-icon-button"
+                type="button"
+                title="Start new conversation"
+                aria-label="Start new conversation">
+            ↻
+        </button>
+
+        <button id="closeChat"
+                class="cb-icon-button"
+                type="button"
+                aria-label="Close chatbot">
+            ×
+        </button>
+
+    </div>
+
+
+    <!-- Conversation messages -->
+
+    <div id="chatMessages"
+         class="cb-chat-messages"
+         role="log"
+         aria-live="polite">
+
+    </div>
+
+
+    <!-- Quick conversation starters -->
+
+    <div id="chatSuggestions"
+         class="cb-chat-suggestions">
+
+        <small>LET'S FIND YOUR PATH</small>
+
+        <button type="button"
+                data-message="Help me find the right course for my career.">
+            Find the right course ↗
+        </button>
+
+        <button type="button"
+                data-message="I am a complete beginner. Where should I start?">
+            I'm a complete beginner ↗
+        </button>
+
+        <button type="button"
+                data-message="Help me build a career in Data Analytics.">
+            Build my career roadmap ↗
+        </button>
+
+        <button type="button"
+                data-message="How can I connect with a course counsellor?">
+            Talk to a counsellor ↗
+        </button>
+
+    </div>
+
+
+    <!-- AI typing indicator -->
+
+    <div id="chatTyping"
+         class="cb-chat-typing"
+         role="status"
+         hidden>
+
+        <span></span>
+        <span></span>
+        <span></span>
+
+        CourseBuddy is thinking...
+
+    </div>
+
+
+    <!-- Message input -->
+
+    <form id="chatForm" class="cb-chat-form">
+
+        <input id="chatInput"
+               type="text"
+               maxlength="2000"
+               placeholder="Ask about your career..."
+               aria-label="Your message"
+               autocomplete="off"
+               required>
+
+        <button id="chatSend"
+                type="submit"
+                aria-label="Send message">
+            ➤
+        </button>
+
+    </form>
+
+    <div class="cb-chat-footer">
+        Powered by Gemini · AI career guidance
+        <br>
+        Chats are stored. Avoid sharing sensitive details.
+    </div>
+
+</section>
+
+
+<script src="{{ url_for('static', filename='js/chatbot.js') }}">
+</script>
+
+<script src="{{ url_for('static', filename='js/lead.js') }}"></script>
+</body>
+
+</html>
